@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Global Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: auto; } /* Lenis handles smooth scroll */
+
+body {
+  background-color: #05050F;
+  color: #F0EEF8;
+  font-family: 'Sora', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── Custom Cursor ─── */
+.cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: #00D4FF;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: normal;
+}
+.cursor-ring {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid rgba(0, 212, 255, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, mix-blend-mode 0.1s;
+}
+.cursor-ring.hovering-btn {
+  width: 60px;
+  height: 60px;
+  border-color: rgba(0, 212, 255, 0.6);
+  mix-blend-mode: exclusion;
+}
+.cursor-ring.hovering-text {
+  width: 4px;
+  height: 20px;
+  border-radius: 2px;
+  border-color: rgba(0, 212, 255, 0.8);
+}
+@media (pointer: coarse) {
+  .cursor-dot, .cursor-ring { display: none; }
+  body { cursor: auto; }
+}
+
+/* ─── Noise Overlay ─── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99997;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* ─── Page Load Overlay ─── */
+#page-overlay {
+  position: fixed;
+  inset: 0;
+  background: #05050F;
+  z-index: 99990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.overlay-letter {
+  display: inline-block;
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: #00D4FF;
+  letter-spacing: 0.15em;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #05050F; }
+::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.3); border-radius: 2px; }
+
+/* ─── Glow Utility ─── */
+.glow-cyan { box-shadow: 0 0 30px rgba(0,212,255,0.2), 0 0 60px rgba(0,212,255,0.08); }
+.glow-magenta { box-shadow: 0 0 30px rgba(255,0,110,0.2), 0 0 60px rgba(255,0,110,0.08); }
+.text-glow { text-shadow: 0 0 20px rgba(0,212,255,0.5); }
+.text-glow-magenta { text-shadow: 0 0 20px rgba(255,0,110,0.5); }
+
+/* ─── Ticker ─── */
+@keyframes ticker-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track { animation: ticker-left 35s linear infinite; }
+.ticker-track:hover { animation-play-state: paused; }
+
+/* ─── Scan Line ─── */
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+
+/* ─── Pulse Dot ─── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+.pulse-dot { animation: pulse-dot 1.4s ease-in-out infinite; }
+
+/* ─── Blink Cursor ─── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.blink { animation: blink 0.9s step-end infinite; }
+
+/* ─── Magnetic Button ─── */
+.mag-btn { transition: box-shadow 0.3s ease; }
+
+/* ─── Section fade utility ─── */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+/* ─── Card base ─── */
+.card-base {
+  background: #0D0D1A;
+  border: 1px solid rgba(0,212,255,0.1);
+  border-radius: 1.5rem;
+}
+
+/* ─── Gradient mask for ticker ─── */
+.ticker-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
